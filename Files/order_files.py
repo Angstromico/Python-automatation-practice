@@ -1,5 +1,6 @@
 import os
 import shutil
+from datetime import datetime
 
 def main(): 
     #Route where the files are located
@@ -28,7 +29,12 @@ def main():
 
         # 4. Move the file
         shutil.move(file_path, os.path.join(folder_path, filename))
-        print(f"Moved: {filename} -> {folder_name}/")
+        # Create a txt file to saving the logs in same spot 
+
+        with open(os.path.join(route, "logs.txt"), "a", encoding="utf-8") as log:
+            message_logs = f"Moved: {filename} -> {folder_name} in the time {datetime.now().strftime("%Y-%m-%d %H:%M:%S")} /\n"
+            log.write(message_logs)
+        print(message_logs)
 
         #Challange: Make a graphical interface where the user can choose the route and the file extentions to sort, and then execute the sorting process with a button click
 
